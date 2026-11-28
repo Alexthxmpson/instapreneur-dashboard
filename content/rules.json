@@ -1,0 +1,437 @@
+[
+  {
+    "id": "following-near-cap",
+    "metric": "following",
+    "op": ">=",
+    "value": 7000,
+    "finding": "You follow {value} accounts. Instagram caps following at 7,500, and a number this high usually comes from following people to get follows back.",
+    "fix": "Stop following to get follows back. Don't unfollow in bulk either, because mass unfollowing is the same risky pattern. Unfollow a few inactive accounts now and then if you want, and let your posts do the work.",
+    "principle_ids": [
+      "growth-no-follow-unfollow",
+      "growth-new-account-warmup"
+    ],
+    "priority": 1
+  },
+  {
+    "id": "copyright-flagged-videos",
+    "metric": "copyright_flags",
+    "op": ">",
+    "value": 0,
+    "finding": "{value} of your videos came back from Instagram with no video file. That usually means the video was flagged for copyrighted material, most often music added in another app.",
+    "fix": "Open Account Status today. Archive or appeal each flagged post, and from now on add audio only inside Instagram or Edits, from the Sound Collection, or use your own voice.",
+    "principle_ids": [
+      "health-music",
+      "health-account-status",
+      "content-audio-fit"
+    ],
+    "priority": 1
+  },
+  {
+    "id": "reach-stuck-with-followers",
+    "metric": "reach_beyond_pct",
+    "op": "<",
+    "value": 10,
+    "applies_to": [
+      "established"
+    ],
+    "finding": "Only {value}% of your views come from people who don't follow you. That can mean Account Status says you can't be recommended right now. This line is a working rule we use, not an Instagram number.",
+    "fix": "Check Account Status (profile menu, then Account Status). If it shows you can't be recommended, fix what it lists first: usually reposted content or flagged music. If it's clean, it's the content: test two hooks on your next video as Trial Reels.",
+    "principle_ids": [
+      "health-account-status",
+      "health-original-content",
+      "content-original-over-repost"
+    ],
+    "priority": 1
+  },
+  {
+    "id": "following-double-followers",
+    "metric": "following_ratio",
+    "op": ">",
+    "value": 2,
+    "finding": "You follow {value} times as many accounts as follow you. That can be a sign of follow-for-follow, which Meta treats as exchanging engagement.",
+    "fix": "If you followed people to get follows back, stop now and don't mass unfollow. If you didn't, ignore this and keep following a few accounts you really learn from.",
+    "principle_ids": [
+      "growth-no-follow-unfollow",
+      "health-no-bought-engagement"
+    ],
+    "priority": 2,
+    "applies_to": [
+      "established"
+    ]
+  },
+  {
+    "id": "profile-not-converting-low",
+    "metric": "profile_conversion_pct",
+    "op": "<",
+    "value": 3,
+    "finding": "Only {value}% of the people who visit your profile follow you. Visitors are curious but the profile isn't convincing them yet. This is a working line, so compare it with your own past numbers too.",
+    "fix": "Fix the profile before you make more content: rewrite the bio as three lines (what and for who, why trust you, one action), and pin up to three posts that say who you are.",
+    "principle_ids": [
+      "profile-visits-to-follows",
+      "profile-first-impression-test",
+      "profile-bio-three-lines",
+      "profile-pinned-posts"
+    ],
+    "priority": 2
+  },
+  {
+    "id": "profile-not-converting",
+    "metric": "profile_conversion_pct",
+    "op": "<",
+    "value": 8,
+    "finding": "{value}% of profile visitors follow you. There's room to make the profile clearer. This is a working line, so watch your own trend more than the number.",
+    "fix": "Do the 3-second test: show your profile to a friend for three seconds and ask who it's for and what to do next. Change whatever they couldn't answer.",
+    "principle_ids": [
+      "profile-first-impression-test",
+      "profile-visits-to-follows"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "hook-losing-people",
+    "metric": "skip_gap_pts",
+    "op": ">=",
+    "value": 15,
+    "finding": "Your normal Reels lose {value} points more viewers in the first 3 seconds than your best one. The hook is where people leave, not the rest of the video. This comparison is a working rule, not an Instagram fact.",
+    "fix": "On your next three videos, open on the point: put the result or tension in the first spoken line and the first line of on-screen text, and cut everything before it.",
+    "principle_ids": [
+      "content-first-seconds-retention",
+      "content-hook-structure"
+    ],
+    "priority": 2
+  },
+  {
+    "id": "hook-slight-gap",
+    "metric": "skip_gap_pts",
+    "op": ">=",
+    "value": 8,
+    "finding": "Your normal Reels lose {value} points more viewers in the first 3 seconds than your best one. Not a big gap, but worth a test.",
+    "fix": "Take your next video and post it as two Trial Reels with different first lines. Share the one with the lower skip rate to everyone.",
+    "principle_ids": [
+      "content-first-seconds-retention",
+      "growth-trial-reels-testing"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "not-worth-passing-on",
+    "metric": "sends_saves_ratio_pct",
+    "op": "<",
+    "value": 50,
+    "finding": "Your normal Reel gets {value}% of the sends and saves (per person reached) that your best Reel gets. Most of your posts aren't worth passing on yet. This comparison is a working rule, not an Instagram fact.",
+    "fix": "Work out what made your best Reel worth sending or saving (a relatable moment, a list to keep, a strong opinion) and build that into each of your next three posts before you film.",
+    "principle_ids": [
+      "content-shareable",
+      "growth-saves-shares-over-likes",
+      "content-double-down"
+    ],
+    "priority": 2
+  },
+  {
+    "id": "few-sends",
+    "metric": "normal_send_rate_pct",
+    "op": "<",
+    "value": 0.5,
+    "finding": "Your normal posts get sent on by {value}% of the people they reach. Sends are one of the strongest signs a post was worth it, especially for reaching new people. This line is a working rule; compare it with your best post.",
+    "fix": "Before you film, ask: who would someone send this to, and why? Make your next two posts about a moment your follower would recognise from their own week.",
+    "principle_ids": [
+      "content-shareable",
+      "growth-saves-shares-over-likes"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "few-saves",
+    "metric": "normal_save_rate_pct",
+    "op": "<",
+    "value": 0.5,
+    "finding": "Your normal posts get saved by {value}% of the people they reach. People save what they'll want again later. This line is a working rule; compare it with your best post.",
+    "fix": "Turn one of your best tips into a carousel: hook on slide 1, one step per slide, one action on the last slide.",
+    "principle_ids": [
+      "content-shareable",
+      "content-carousels"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "best-post-saved",
+    "metric": "best_save_rate_pct",
+    "op": ">=",
+    "value": 2,
+    "finding": "Your best post was saved by {value}% of the people it reached. That topic is useful enough to keep.",
+    "fix": "Make two more versions of that topic this week: one as a carousel, one as a short Reel with a new hook.",
+    "principle_ids": [
+      "content-double-down",
+      "content-shareable"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "low-curiosity",
+    "metric": "curiosity_pct",
+    "op": "<",
+    "value": 0.5,
+    "finding": "Only {value}% of the people who see your posts tap through to your profile. They watch, then move on. This is a working line, so watch your own trend too.",
+    "fix": "Give people a reason to want more of you: end each post with what's coming next in the series, and keep every post inside your three pillars so a visitor knows what they'd get.",
+    "principle_ids": [
+      "growth-reach-visits-follows",
+      "content-pillars",
+      "content-underlying-message"
+    ],
+    "priority": 2
+  },
+  {
+    "id": "some-curiosity",
+    "metric": "curiosity_pct",
+    "op": "<",
+    "value": 1,
+    "finding": "{value}% of the people who see your posts visit your profile. There's room to make posts that leave people wanting the next one.",
+    "fix": "Write one series idea (part 1 of 3) on your strongest pillar and post part 1 this week.",
+    "principle_ids": [
+      "growth-reach-visits-follows",
+      "content-pillars"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "momentum-low",
+    "metric": "momentum_beat",
+    "op": "<=",
+    "value": 1,
+    "finding": "{value} of your last 5 posts beat your normal. Your recent posts are below your own baseline.",
+    "fix": "Open your posts sorted by outlier score, pick your top post from the last 60 days, and make one new version of it this week with a fresh hook.",
+    "principle_ids": [
+      "growth-beat-baseline-momentum",
+      "content-baseline-normal",
+      "content-double-down"
+    ],
+    "priority": 2
+  },
+  {
+    "id": "momentum-high",
+    "metric": "momentum_beat",
+    "op": ">=",
+    "value": 3,
+    "finding": "{value} of your last 5 posts beat your normal. That's momentum: something in these posts is working.",
+    "fix": "Write down what those posts share (topic, format, hook style, length) and make your next two posts with the same thing.",
+    "principle_ids": [
+      "growth-beat-baseline-momentum",
+      "content-double-down"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "no-outliers",
+    "metric": "outlier_count",
+    "op": "==",
+    "value": 0,
+    "finding": "None of your recent posts reached 3 times your normal views. Nothing has stood out yet, so there's nothing clear to double down on.",
+    "fix": "Add one experiment a week: one post slightly outside your usual format or angle. That's where the next standout usually comes from.",
+    "principle_ids": [
+      "content-post-mix",
+      "content-vrsa"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "outliers-to-study",
+    "metric": "outlier_count",
+    "op": ">=",
+    "value": 1,
+    "finding": "{value} of your recent posts reached 3 times your normal views or more. These are the posts to study and remake.",
+    "fix": "Score each outlier on value, rarity, hard to copy and not available elsewhere, then plan two new versions of the strongest one.",
+    "principle_ids": [
+      "content-double-down",
+      "content-vrn-score"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "losing-followers",
+    "metric": "net_follows",
+    "op": "<",
+    "value": 0,
+    "finding": "Your net follows this period: {value}. More people left than joined. Something is pushing people away or the topic has drifted.",
+    "fix": "Look at your last 12 posts: do at least 9 of them still match your bio and pillars? Pull the next posts back to your main topic, and check whether any recent post was a pitch with nothing useful in it.",
+    "principle_ids": [
+      "profile-niche-one-main-niche",
+      "content-purpose-mix",
+      "content-pillars"
+    ],
+    "priority": 2
+  },
+  {
+    "id": "quiet-followers",
+    "metric": "follower_reach_pct",
+    "op": "<",
+    "value": 5,
+    "applies_to": [
+      "established"
+    ],
+    "finding": "Your posts reach only {value}% of your own followers. Much of your audience has gone quiet, maybe from an old topic. Don't read your follower count as health. This line is a working rule.",
+    "fix": "Post stories on most days with a poll first, and make your next posts for the follower you want now. Don't try to fix it with mass unfollowing.",
+    "principle_ids": [
+      "growth-story-daily-minimum",
+      "growth-story-poll-first",
+      "growth-no-follow-unfollow"
+    ],
+    "priority": 2
+  },
+  {
+    "id": "hold-low",
+    "metric": "normal_hold_pct",
+    "op": "<",
+    "value": 25,
+    "finding": "On your normal Reels, people watch {value}% of the video on average. Most viewers leave early.",
+    "fix": "Cut your next talking Reel to 15 to 45 seconds: one point, no intro, and stop when the point is made.",
+    "principle_ids": [
+      "content-reel-length",
+      "content-first-seconds-retention"
+    ],
+    "priority": 2
+  },
+  {
+    "id": "hold-middling",
+    "metric": "normal_hold_pct",
+    "op": "<",
+    "value": 50,
+    "finding": "On your normal Reels, people watch {value}% of the video on average. Half or more is a good line to aim for.",
+    "fix": "Open the insights of your last Reel, find where people drop off, and leave that kind of moment out of your next video.",
+    "principle_ids": [
+      "content-reel-length"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "no-stories-live",
+    "metric": "stories_live",
+    "op": "==",
+    "value": 0,
+    "finding": "You have no stories live right now. Stories are how your followers keep seeing you between posts.",
+    "fix": "Post one story today: open with a poll or a question sticker, then one frame of what you're working on.",
+    "principle_ids": [
+      "growth-story-daily-minimum",
+      "growth-story-poll-first",
+      "growth-original-stories"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "next-step-none",
+    "metric": "next_step_pct",
+    "op": "==",
+    "value": 0,
+    "applies_to": [
+      "personal",
+      "business"
+    ],
+    "finding": "No profile visitors took your next step (a link tap or a keyword message) in this period.",
+    "fix": "Pick one next step and put it everywhere: one bio action line, the same keyword in your captions, and a pinned post that explains what they get.",
+    "principle_ids": [
+      "growth-profile-funnel",
+      "growth-lead-magnet-keyword",
+      "profile-bio-one-cta"
+    ],
+    "priority": 2
+  },
+  {
+    "id": "next-step-low",
+    "metric": "next_step_pct",
+    "op": "<",
+    "value": 10,
+    "applies_to": [
+      "personal",
+      "business"
+    ],
+    "finding": "{value}% of profile visitors take your next step. The rule of thumb for a keyword is about 10%.",
+    "fix": "Rewrite the action line in your bio so it says exactly what they get, and give it its own keyword so you can count it.",
+    "principle_ids": [
+      "growth-keyword-tracking",
+      "profile-bio-three-lines"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "silent-now",
+    "metric": "days_since_last_post",
+    "op": ">",
+    "value": 7,
+    "finding": "Your last post was {value} days ago.",
+    "fix": "Post one thing today from your drafts or best ideas, then batch three more and schedule them across the week.",
+    "principle_ids": [
+      "growth-consistency-reminders",
+      "content-batch-create"
+    ],
+    "priority": 2
+  },
+  {
+    "id": "long-gaps",
+    "metric": "longest_gap_days",
+    "op": ">",
+    "value": 7,
+    "finding": "Your longest break between posts lately was {value} days. Gaps make it hard to learn what works.",
+    "fix": "Batch your posts in one sitting a week and schedule them, so posting never depends on how you feel that day.",
+    "principle_ids": [
+      "growth-consistency-reminders",
+      "content-batch-create"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "low-rhythm",
+    "metric": "posts_per_week",
+    "op": "<",
+    "value": 2,
+    "applies_to": [
+      "established"
+    ],
+    "finding": "You post about {value} times a week. Our starting rhythm is 3 a week plus stories on most days; with under 3 hours a week, 2 is fine if you keep it.",
+    "fix": "Pick two fixed posting days and put them in your calendar with a reminder.",
+    "principle_ids": [
+      "growth-posting-frequency-by-size",
+      "growth-consistency-reminders"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "launch-batch",
+    "metric": "posts_per_week",
+    "op": "<",
+    "value": 3,
+    "applies_to": [
+      "starting"
+    ],
+    "finding": "You're just starting and post about {value} times a week. A new page is easier to judge with a full first row or two of posts in your niche.",
+    "fix": "Get 6 to 9 posts on your topic up, spread over the first days, and finish the bio and highlights before you tell anyone about the page.",
+    "principle_ids": [
+      "growth-launch-batch",
+      "profile-start-in-niche-from-day-one"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "very-high-volume",
+    "metric": "posts_per_week",
+    "op": ">",
+    "value": 14,
+    "finding": "You post about {value} times a week. Volumes this high are built for repost-style pages; a steady rhythm of strong posts teaches you more.",
+    "fix": "Try fewer, better posts for two weeks: cut to one a day at most and put the saved time into hooks.",
+    "principle_ids": [
+      "growth-posting-frequency-by-size"
+    ],
+    "priority": 3
+  },
+  {
+    "id": "same-day-bursts",
+    "metric": "most_posts_one_day",
+    "op": ">=",
+    "value": 3,
+    "finding": "On one day you posted {value} times. Posts that land close together compete with each other.",
+    "fix": "Keep posts hours apart, at the times your insights show your audience is active, and spread a batch over several days.",
+    "principle_ids": [
+      "growth-posting-times",
+      "growth-launch-batch"
+    ],
+    "priority": 3
+  }
+]

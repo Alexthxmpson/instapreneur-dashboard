@@ -1,0 +1,466 @@
+/* v3 numbers lane: VRSA, Audience, Weekly, Settings, Setup and the loading skeletons.
+   Builds on frame.css (panel, rows, cells, strip); only what those pages add lives here. */
+
+/* Two panels side by side on wide screens */
+.num-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+@media (min-width: 1100px) {
+  .num-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .num-grid-wide {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}
+
+.num-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* A strip of three cells a row (two rows of three) */
+@media (min-width: 1100px) {
+  .cells.cells-3,
+  .strip.cells-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.num-hint {
+  margin: 10px 4px 0;
+}
+
+/* Things inside a panel lose their own card look: the panel is the surface */
+.panel .card {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
+
+.panel .table-wrap {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  border-top: 1px solid var(--line);
+}
+
+.panel-flush > .table-wrap {
+  margin-top: 16px;
+}
+
+/* Tables in panels: tight rows, the first and last column line up with the panel padding */
+.panel table.data th,
+.panel table.data td {
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+.panel table.data th:first-child,
+.panel table.data td:first-child {
+  padding-left: 22px;
+}
+
+.panel table.data th:last-child,
+.panel table.data td:last-child {
+  padding-right: 22px;
+}
+
+.panel table.data th {
+  background: var(--surface-2);
+}
+
+.vrsa-post {
+  display: block;
+  font-weight: 500;
+  max-width: 34ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.panel table.data .post-meta {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+
+.panel table.data details.why .maths {
+  max-width: 44ch;
+}
+
+/* Bars in a panel */
+.panel .bars {
+  margin-top: 0;
+}
+
+/* Weekly: top two against a normal one, three columns in one panel */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 12px;
+}
+
+@media (min-width: 900px) {
+  .compare {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.compare-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 22px 20px;
+  box-shadow: -1px 0 0 var(--line), 0 -1px 0 var(--line);
+}
+
+.compare-col .compare-tag {
+  align-self: flex-start;
+  margin-bottom: 10px;
+}
+
+.compare-title {
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.compare-meta {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--faint);
+}
+
+.kv {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.kv li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+}
+
+.kv li span:first-child {
+  color: var(--muted);
+  flex: none;
+}
+
+.kv li span:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+
+.log-row {
+  display: block;
+}
+
+.log-row p {
+  font-size: 0.9rem;
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.log-row strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Settings: grouped rows, label left, value or action right (System Settings style) */
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  flex-wrap: wrap;
+  padding: 14px 22px;
+  min-width: 0;
+}
+
+.rows > .set-row + .set-row {
+  border-top: 1px solid var(--line);
+}
+
+.set-row > .set-k {
+  font-weight: 500;
+  font-size: 0.94rem;
+  color: var(--ink);
+  flex: none;
+}
+
+.set-row > .set-v {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: right;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.set-row-stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.set-row-stack > .set-v {
+  text-align: left;
+  margin-left: 0;
+}
+
+.set-row .btn-row {
+  margin: 0;
+}
+
+.set-row .stack-sm > * + * {
+  margin-top: 8px;
+}
+
+@media (max-width: 699px) {
+  .panel table.data th:first-child,
+  .panel table.data td:first-child {
+    padding-left: 16px;
+  }
+  .panel table.data th:last-child,
+  .panel table.data td:last-child {
+    padding-right: 16px;
+  }
+  .compare-col,
+  .set-row {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .vrsa-post {
+    max-width: 22ch;
+  }
+}
+
+/* ---------- loading skeletons: compact head, a strip of four, two panels ---------- */
+.sk {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sk-block {
+  border-radius: 10px;
+  background: var(--surface-2);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.sk-title {
+  height: 36px;
+  width: min(460px, 80%);
+}
+
+.sk-sub {
+  height: 14px;
+  width: min(560px, 90%);
+  margin-top: -4px;
+  margin-bottom: 12px;
+}
+
+.sk-panel {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: 0 0 0 1px var(--line);
+  overflow: hidden;
+}
+
+.sk-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 1100px) {
+  .sk-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sk-cell {
+  height: 132px;
+  padding: 20px 22px;
+  box-shadow: -1px 0 0 var(--line), 0 -1px 0 var(--line);
+}
+
+.sk-cell .sk-block {
+  height: 12px;
+  width: 60%;
+}
+
+.sk-cell .sk-block + .sk-block {
+  height: 32px;
+  width: 45%;
+  margin-top: 14px;
+}
+
+.sk-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 1100px) {
+  .sk-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+}
+
+.sk-rows {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sk-rows .sk-block {
+  height: 14px;
+}
+
+.sk-rows .sk-block:first-child {
+  height: 20px;
+  width: 40%;
+  margin-bottom: 6px;
+}
+
+.sk-rows .sk-block:nth-child(odd) {
+  width: 85%;
+}
+
+.sk-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 700px) {
+  .sk-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sk-tile {
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+}
+
+.vrsa-panel {
+  margin-top: 16px;
+}
+
+.num-grid > .num-stack:only-child {
+  grid-column: 1 / -1;
+}
+
+/* VRSA: the top twelve rows, the rest behind a CSS-only toggle */
+.vrsa-toggle:not(:checked) ~ .table-wrap tr.vrsa-more {
+  display: none;
+}
+
+.vrsa-all {
+  display: block;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  text-align: center;
+  cursor: pointer;
+}
+
+.vrsa-all:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.vrsa-toggle:focus-visible ~ .vrsa-all {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.vrsa-all-less,
+.vrsa-toggle:checked ~ .vrsa-all .vrsa-all-more {
+  display: none;
+}
+
+.vrsa-toggle:checked ~ .vrsa-all .vrsa-all-less {
+  display: inline;
+}
+
+/* Connect your Claude */
+.set-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.set-secret {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+
+.set-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.9rem;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.set-more > summary {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.94rem;
+}
+
+.set-more[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.set-code {
+  margin: 0;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.connect-panel {
+  margin-bottom: 16px;
+}

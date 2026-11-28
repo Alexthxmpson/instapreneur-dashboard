@@ -1,0 +1,396 @@
+{
+  "version": "1.0",
+  "modes": {
+    "quick": { "title": "Quick", "minutes": 7, "asks": "only questions with must: true" },
+    "deep": { "title": "Deep", "minutes": 15, "asks": "every question, including deep_only ones" }
+  },
+  "rules": [
+    "One question per screen. Every question shows its example.",
+    "Skip is always fine. Rough answers are fine.",
+    "Never ask about income, savings, budget or how much they want to earn.",
+    "If the dashboard already knows the answer from the Instagram data (prefill), show it and let them confirm."
+  ],
+  "flags": [
+    {
+      "id": "just_starting",
+      "meaning": "Under 3 months of posting or fewer than 9 posts.",
+      "from_data": "profile.media_count < 9, or the oldest post is under 90 days old",
+      "otherwise_from": "posting_history"
+    }
+  ],
+  "branch_format": "branch keys: ask_only_if, skip_if, must_if, optional_if, ask_first_if. Each value is { question, any_of } (the answer matches one of these options) or { flag } (a flag from flags is true). must_if makes a deep_only question part of quick mode too. optional_if lets a must question be skipped without a nudge. ask_first_if moves the question to the top of its group.",
+  "groups": [
+    {
+      "id": "account",
+      "title": "The account",
+      "questions": [
+        {
+          "id": "handle",
+          "text": "What's your Instagram handle?",
+          "example": "@samlee.trains",
+          "type": "text",
+          "must": true,
+          "prefill": "profile.username"
+        },
+        {
+          "id": "route",
+          "text": "Which fits your page best?",
+          "example": "Personal brand: you show your face or voice and people follow you.",
+          "type": "choice",
+          "options": [
+            "Personal brand (your face or voice)",
+            "Faceless page about a topic, your own content",
+            "Business or product account",
+            "Not sure yet"
+          ],
+          "must": true
+        },
+        {
+          "id": "history_topic",
+          "text": "Has this account always been about this topic?",
+          "example": "Started as my private account in 2019, switched to home workouts last spring.",
+          "type": "text",
+          "must": true
+        },
+        {
+          "id": "launched",
+          "text": "Have you launched yet? If not, what's holding you back?",
+          "example": "Not yet. I keep redoing my bio and I'm not sure my first posts are good enough.",
+          "type": "text",
+          "must": false,
+          "branch": { "ask_only_if": { "flag": "just_starting" } }
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "title": "Goal and offer",
+      "questions": [
+        {
+          "id": "goal_90",
+          "text": "What's the one thing you want from Instagram in the next 90 days?",
+          "example": "Conversations with people who might want my meal plans.",
+          "type": "choice",
+          "options": [
+            "More reach",
+            "More followers",
+            "Conversations with people who might buy",
+            "A proper start"
+          ],
+          "must": true
+        },
+        {
+          "id": "offer",
+          "text": "Do you sell anything today, or plan to? No numbers needed.",
+          "example": "1:1 nutrition coaching. Or: a Notion template. Or: nothing yet.",
+          "type": "text",
+          "must": true,
+          "branch": { "ask_first_if": { "question": "route", "any_of": ["Business or product account"] } }
+        },
+        {
+          "id": "next_step",
+          "text": "Where should a new follower end up?",
+          "example": "A free checklist they get by sending me the word PLAN.",
+          "type": "choice",
+          "options": ["A link", "A DM keyword", "A free resource", "My website", "Nowhere yet"],
+          "must": false,
+          "deep_only": true,
+          "branch": {
+            "must_if": { "question": "route", "any_of": ["Business or product account"] },
+            "ask_first_if": { "question": "route", "any_of": ["Business or product account"] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "What you've done so far",
+      "questions": [
+        {
+          "id": "posting_history",
+          "text": "How long have you been posting, about how many posts a week, and what's the longest break lately?",
+          "example": "About 8 months, 2 or 3 a week, longest break was 3 weeks in the summer.",
+          "type": "text",
+          "must": true
+        },
+        {
+          "id": "tried",
+          "text": "Which of these have you tried?",
+          "example": "Lots of hashtags and a couple of collabs.",
+          "type": "multi",
+          "options": [
+            "Follow-for-follow",
+            "Engagement groups",
+            "Reposting other people's videos",
+            "Paid boosts",
+            "Bought followers",
+            "Giveaways",
+            "Lots of hashtags",
+            "Collabs",
+            "Trial Reels",
+            "None of these"
+          ],
+          "must": true
+        },
+        {
+          "id": "blocks",
+          "text": "In the last 6 months, has any of this happened?",
+          "example": "One post was removed for music in March.",
+          "type": "multi",
+          "options": [
+            "Action block (try again later)",
+            "Removed post",
+            "Copyright claim",
+            "Warning",
+            "Suspension",
+            "None of these"
+          ],
+          "must": true,
+          "branch": { "skip_if": { "flag": "just_starting" } }
+        },
+        {
+          "id": "best_post",
+          "text": "Your best post ever, here or on another app: what was it, and why do you think it worked?",
+          "example": "A 20-second Reel on 3 desk stretches. People sent it to colleagues.",
+          "type": "text",
+          "must": false,
+          "deep_only": true,
+          "branch": { "skip_if": { "flag": "just_starting" } }
+        },
+        {
+          "id": "hardest_part",
+          "text": "What gets in the way most right now?",
+          "example": "Ideas. I sit down to film and go blank.",
+          "type": "multi",
+          "options": [
+            "Ideas",
+            "Making the posts",
+            "Time",
+            "Staying consistent",
+            "Confidence on camera",
+            "Getting seen",
+            "Turning followers into conversations"
+          ],
+          "must": false,
+          "deep_only": true
+        }
+      ]
+    },
+    {
+      "id": "you",
+      "title": "You",
+      "questions": [
+        {
+          "id": "talk_for_an_hour",
+          "text": "What could you talk about for an hour without notes?",
+          "example": "Training for a first marathon after 40.",
+          "type": "text",
+          "must": true
+        },
+        {
+          "id": "come_to_you",
+          "text": "What do friends, colleagues or clients come to you for?",
+          "example": "Fixing their CV. Picking a laptop. Calming down before a big talk.",
+          "type": "text",
+          "must": true
+        },
+        {
+          "id": "good_at",
+          "text": "What are you good at? List as many things as come to mind, small ones count.",
+          "example": "Explaining tech to my parents, cooking on a budget, sticking to a plan, making people laugh.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        },
+        {
+          "id": "others_say",
+          "text": "What do the people who know you best say you're good at? And why do they think so?",
+          "example": "My sister says I'm the calm one, because I'm who she calls when things go wrong.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        },
+        {
+          "id": "lost_track_of_time",
+          "text": "When did you last lose track of time doing something? What were you doing?",
+          "example": "Rebuilding my bike on a Sunday. I looked up and it was dark.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        },
+        {
+          "id": "different",
+          "text": "How are you different from most people around you?",
+          "example": "I'm the only nurse in my running club, and I train around night shifts.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        },
+        {
+          "id": "lived_through",
+          "text": "What have you been through or figured out that others are struggling with now?",
+          "example": "Paying off a student loan on a small salary without giving up weekends.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        },
+        {
+          "id": "speak_up_for",
+          "text": "What do you care about enough to speak up for, even when it isn't popular?",
+          "example": "That rest is part of training, not a reward for it.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        },
+        {
+          "id": "belief_most_get_wrong",
+          "text": "One thing you believe about your topic that most people get wrong?",
+          "example": "You don't need an hour at the gym. Twenty focused minutes at home is enough to start.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        },
+        {
+          "id": "ten_year_test",
+          "text": "Picture posting about this every week for ten years, even if it never earned you anything. Still excited?",
+          "example": "Yes. I'd talk about this anyway.",
+          "type": "choice",
+          "options": ["Yes", "Not sure", "No"],
+          "must": false,
+          "deep_only": true
+        },
+        {
+          "id": "no_go",
+          "text": "Is there anything you don't want to talk about or be known for online?",
+          "example": "My kids' faces, and my day job.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        }
+      ]
+    },
+    {
+      "id": "audience",
+      "title": "Who it's for",
+      "questions": [
+        {
+          "id": "ideal_follower",
+          "text": "Describe one person you want to reach: age range, situation, what they want or struggle with.",
+          "example": "New mums in their 30s going back to work, tired, with no time for the gym.",
+          "type": "text",
+          "must": true
+        },
+        {
+          "id": "country_language",
+          "text": "Which country and language should most of your audience be in?",
+          "example": "The Netherlands and Belgium, in Dutch.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        },
+        {
+          "id": "reference_accounts",
+          "text": "Name 2 or 3 accounts your ideal follower already follows, or that you'd like to be like.",
+          "example": "Two accounts you watch every week in your topic",
+          "type": "text",
+          "must": false,
+          "deep_only": true,
+          "branch": { "must_if": { "question": "route", "any_of": ["Faceless page about a topic, your own content"] } }
+        },
+        {
+          "id": "content_you_consume",
+          "text": "What content do you watch or read most yourself?",
+          "example": "Short cooking videos, running podcasts, and money tips on YouTube.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        }
+      ]
+    },
+    {
+      "id": "pillars_voice",
+      "title": "Topics and voice",
+      "questions": [
+        {
+          "id": "pillars",
+          "text": "Up to 3 topics you'd happily post about every week? Or type 'suggest them' and they'll be built from your answers.",
+          "example": "Quick home workouts, easy food, life as a busy parent.",
+          "type": "text",
+          "must": true
+        },
+        {
+          "id": "e_type",
+          "text": "Do your posts mostly teach, entertain or move people?",
+          "example": "Teach, with a joke now and then.",
+          "type": "choice",
+          "options": ["Teach", "Entertain", "Move people", "A mix", "Not sure yet"],
+          "must": false,
+          "deep_only": true,
+          "branch": { "must_if": { "question": "route", "any_of": ["Faceless page about a topic, your own content"] } }
+        },
+        {
+          "id": "voice_samples",
+          "text": "Paste 2 or 3 things you wrote or said yourself: a caption you liked, a message explaining what you do, a voice-note or video transcript.",
+          "example": "\"Honestly? I hated running for years. Here's what changed...\"",
+          "type": "text",
+          "must": true,
+          "branch": { "optional_if": { "question": "route", "any_of": ["Faceless page about a topic, your own content"] } }
+        },
+        {
+          "id": "voice_words",
+          "text": "Three words a friend would use for how you talk? And one creator whose tone you like?",
+          "example": "Dry, warm, straight to the point. I like how a slow-living creator I follow talks.",
+          "type": "text",
+          "must": false,
+          "deep_only": true
+        }
+      ]
+    },
+    {
+      "id": "week",
+      "title": "Your week",
+      "questions": [
+        {
+          "id": "hours_week",
+          "text": "Honestly, how many hours a week can you give Instagram, making and posting?",
+          "example": "About 3 to 5, mostly on Sunday and two evenings.",
+          "type": "choice",
+          "options": ["Under 3", "3 to 5", "6 to 10", "More than 10"],
+          "must": true
+        },
+        {
+          "id": "camera",
+          "text": "How do you want to show up on camera?",
+          "example": "Voice only for now, maybe my face later.",
+          "type": "choice",
+          "options": ["Face and voice", "Voice only", "Hands or b-roll", "No face at all"],
+          "must": true
+        },
+        {
+          "id": "tools",
+          "text": "What do you make content with?",
+          "example": "Phone and CapCut, Canva for carousels.",
+          "type": "multi",
+          "options": ["Phone only", "Edits", "CapCut", "Canva", "AI tools", "A camera", "Something else"],
+          "must": false,
+          "deep_only": true
+        },
+        {
+          "id": "learn_best",
+          "text": "How do you learn new things best?",
+          "example": "Short videos, then trying it straight away.",
+          "type": "choice",
+          "options": [
+            "Short videos",
+            "Reading it step by step",
+            "Doing it with a checklist",
+            "Talking it through",
+            "Seeing an example first"
+          ],
+          "must": false,
+          "deep_only": true
+        }
+      ]
+    }
+  ]
+}

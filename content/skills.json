@@ -1,0 +1,101 @@
+[
+  {
+    "name": "instagram-audit",
+    "title": "Instagram audit",
+    "what": "Gets to know you, checks your account against the principles, scores each area out of 10, lists risks, gives your top three fixes with rewrites in your own voice, and writes your strategy, voice and do's and don'ts files. Type pulse for a 5-minute weekly check.",
+    "when": "Your first week, then once a month. Type pulse every week in between.",
+    "command": "/instagram-audit",
+    "file": "skills/instagram-audit/SKILL.md",
+    "status": "ready"
+  },
+  {
+    "name": "instagram-setup",
+    "title": "Instagram setup",
+    "what": "Walks you through the Meta developer app and your Instagram token, deploys your own copy of this dashboard to Vercel, and runs the first pull of your numbers. Read-only: it never posts, likes, follows or messages.",
+    "when": "Once, at the start. Again if your token stops working.",
+    "command": "/instagram-setup",
+    "file": "skills/instagram-setup/SKILL.md",
+    "status": "ready"
+  },
+  {
+    "name": "vrsa",
+    "title": "VRSA research",
+    "what": "Scores ideas with the four VRSA checks. Research mode: is a topic or format someone else proved worth making your own version of? Own-post mode: which of your posts should you make more of? You never post the reference; it helps you plan your own version.",
+    "when": "When you plan next week's posts, or after a post beats your normal.",
+    "command": "/vrsa",
+    "file": "skills/vrsa/SKILL.md",
+    "status": "ready"
+  },
+  {
+    "name": "hooks-and-captions",
+    "title": "Hooks and captions",
+    "what": "Turns one post idea into five hooks and the four caption types (story, before and after, direct, informative), each with one call to action and no bait words, written in your voice.",
+    "when": "Every time you sit down to make a post.",
+    "command": "/hooks-and-captions",
+    "file": "skills/hooks-and-captions/SKILL.md",
+    "status": "ready"
+  },
+  {
+    "name": "story-planner",
+    "title": "Story planner",
+    "what": "Builds an attention, value, relatable story sequence for one day, or a full week of stories with the strongest frame first and a few call-to-action frames placed after engaging ones.",
+    "when": "On your planning day, or when you have nothing for stories today.",
+    "command": "/story-planner",
+    "file": "skills/story-planner/SKILL.md",
+    "status": "ready"
+  },
+  {
+    "name": "carousel-maker",
+    "title": "Carousel maker",
+    "what": "Turns a pillar, a tip or one of your best posts into carousel slides: hook on slide 1, one point per slide, one action on the last, in your colours and fonts.",
+    "when": "When a topic is worth saving, or to give a winning Reel a second format.",
+    "command": "/carousel-maker",
+    "file": "skills/carousel-maker/SKILL.md",
+    "status": "ready"
+  },
+  {
+    "name": "dm-replies",
+    "title": "DM replies",
+    "what": "You paste a conversation someone started with you. It drafts one reply in your voice that answers their question first and asks one easy question back. It never sends anything, suggests one follow-up at most, and won't draft cold messages to strangers.",
+    "when": "When a message comes in and you're not sure what to say.",
+    "command": "/dm-replies",
+    "file": "skills/dm-replies/SKILL.md",
+    "status": "ready"
+  },
+  {
+    "name": "voice-profile",
+    "title": "Voice profile",
+    "what": "Reads things you wrote or said (captions, messages, voice-note transcripts) and writes voice.md: how you sound, the words you really use, and do's and don'ts with examples. Every other skill writes in this voice.",
+    "when": "Once at the start, and again when you have new samples.",
+    "command": "/voice-profile",
+    "file": "skills/voice-profile/SKILL.md",
+    "status": "ready"
+  },
+  {
+    "name": "niche-picker",
+    "title": "Niche picker",
+    "what": "Asks what you love, what people come to you for and what you've lived through, then scores up to three niche ideas on interest, know-how, demand, a later offer and fit with your life, and suggests a route and three pillars.",
+    "when": "Before you start, or when you feel stuck on what the page is about.",
+    "command": "/niche-picker",
+    "file": "skills/niche-picker/SKILL.md",
+    "status": "ready"
+  },
+  {
+    "name": "ask-alex",
+    "title": "Ask Alex",
+    "what": "A coach you can ask anything about your account. It answers from the principles, the curriculum, your strategy files and your latest numbers, and points you to the lesson or skill that helps.",
+    "when": "Whenever you're unsure what to do next.",
+    "command": "/ask-alex",
+    "file": "skills/ask-alex/SKILL.md",
+    "status": "ready"
+  },
+  {
+    "name": "claim-check",
+    "title": "Claim check",
+    "what": "Reads a caption, bio, story or message before you post it and flags income claims, guarantees, made-up numbers, bait words and like-gating, with a safer rewrite.",
+    "when": "Before anything that sells or talks about results goes live.",
+    "command": "/claim-check",
+    "file": "skills/claim-check/SKILL.md",
+    "status": "ready"
+  }
+]
